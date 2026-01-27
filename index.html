@@ -1,100 +1,44 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>Chanel's Website</title>
+<script>
+  let floatOffset = 0;
 
-  <!-- Load p5.js -->
-  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.min.js"></script>
+  function setup() {
+    createCanvas(500, 400);
+    angleMode(DEGREES);
+  }
 
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      background-color: black;
-      text-align: center;
+  function draw() {
+    background(0); // black background
+
+    // Floating motion
+    floatOffset = sin(frameCount * 1.5) * 8;
+
+    push();
+    translate(250, 220 + floatOffset);
+    rotate(-35); // tilt for fallen look
+
+    // Cone
+    fill(210, 170, 110);
+    stroke(150, 110, 70);
+    strokeWeight(2);
+    triangle(-20, 0, 20, 0, 0, 80);
+
+    // Cone waffle lines
+    stroke(170, 130, 90);
+    for (let y = 10; y < 70; y += 10) {
+      line(-10, y, 10, y + 5);
     }
 
-    h1 {
-      font-family: "Comic Sans MS", "Comic Sans", cursive;
-      color: #00ff00;
-      font-size: clamp(2.5rem, 7vw, 4rem);
-      text-shadow: 
-        2px 2px 0 #008000,
-        4px 4px 0 #004d00;
-      margin-bottom: 1rem;
-    }
+    pop();
 
-    p {
-      font-family: "Comic Sans MS", "Comic Sans", cursive;
-      color: #00ff00;
-      font-size: clamp(1.4rem, 4vw, 2.5rem);
-      text-shadow: 1px 1px 0 #008000;
-      margin-bottom: 1.5rem;
-    }
+    // Ice cream scoop (floating)
+    noStroke();
+    fill(255, 180, 190); // strawberry
+    ellipse(230, 200 + floatOffset, 70, 60);
 
-    canvas {
-      border: 2px solid #00ff00;
-    }
-  </style>
-</head>
-
-<body>
-  <h1>Chanel's website</h1>
-  <p>Welcome to my webpage!</p>
-
-  <!-- p5 sketch -->
-  <script>
-    function setup() {
-      createCanvas(500, 400);
-      angleMode(DEGREES);
-    }
-
-    function draw() {
-      background(240, 245, 250);
-
-      // Ground
-      noStroke();
-      fill(220);
-      rect(0, 300, width, 100);
-
-      push();
-      translate(250, 290);
-      rotate(-35); // tilt for fallen look
-
-      // Cone
-      fill(210, 170, 110);
-      stroke(150, 110, 70);
-      strokeWeight(2);
-      triangle(-20, 0, 20, 0, 0, 80);
-
-      // Cone waffle lines
-      stroke(170, 130, 90);
-      for (let y = 10; y < 70; y += 10) {
-        line(-10, y, 10, y + 5);
-      }
-
-      pop();
-
-      // Ice cream scoop (fallen)
-      noStroke();
-      fill(255, 180, 190); // strawberry
-      ellipse(230, 260, 70, 60);
-
-      // Drips
-      fill(255, 160, 180);
-      ellipse(205, 285, 12, 20);
-      ellipse(230, 290, 14, 22);
-      ellipse(255, 285, 10, 18);
-
-      // Shadow
-      fill(0, 0, 0, 40);
-      ellipse(235, 310, 120, 25);
-    }
-  </script>
-</body>
-</html>
+    // Drips (floating)
+    fill(255, 160, 180);
+    ellipse(205, 225 + floatOffset, 12, 20);
+    ellipse(230, 230 + floatOffset, 14, 22);
+    ellipse(255, 225 + floatOffset, 10, 18);
+  }
+</script>
