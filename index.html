@@ -1,44 +1,96 @@
-<script>
-  let floatOffset = 0;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chanel's Website</title>
 
-  function setup() {
-    createCanvas(500, 400);
-    angleMode(DEGREES);
-  }
+  <!-- p5.js (very stable CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
 
-  function draw() {
-    background(0); // black background
-
-    // Floating motion
-    floatOffset = sin(frameCount * 1.5) * 8;
-
-    push();
-    translate(250, 220 + floatOffset);
-    rotate(-35); // tilt for fallen look
-
-    // Cone
-    fill(210, 170, 110);
-    stroke(150, 110, 70);
-    strokeWeight(2);
-    triangle(-20, 0, 20, 0, 0, 80);
-
-    // Cone waffle lines
-    stroke(170, 130, 90);
-    for (let y = 10; y < 70; y += 10) {
-      line(-10, y, 10, y + 5);
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-color: black;
+      text-align: center;
     }
 
-    pop();
+    h1 {
+      font-family: "Comic Sans MS", "Comic Sans", cursive;
+      color: #00ff00;
+      font-size: clamp(2.5rem, 7vw, 4rem);
+      text-shadow: 
+        2px 2px 0 #008000,
+        4px 4px 0 #004d00;
+      margin-bottom: 0.5rem;
+    }
 
-    // Ice cream scoop (floating)
-    noStroke();
-    fill(255, 180, 190); // strawberry
-    ellipse(230, 200 + floatOffset, 70, 60);
+    p {
+      font-family: "Comic Sans MS", "Comic Sans", cursive;
+      color: #00ff00;
+      font-size: clamp(1.4rem, 4vw, 2.5rem);
+      text-shadow: 1px 1px 0 #008000;
+      margin-bottom: 1rem;
+    }
 
-    // Drips (floating)
-    fill(255, 160, 180);
-    ellipse(205, 225 + floatOffset, 12, 20);
-    ellipse(230, 230 + floatOffset, 14, 22);
-    ellipse(255, 225 + floatOffset, 10, 18);
-  }
-</script>
+    canvas {
+      border: 2px solid #00ff00; /* debug so you can SEE it */
+      background: black;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Chanel's website</h1>
+  <p>Welcome to my webpage!</p>
+
+  <script>
+    let floatOffset = 0;
+
+    function setup() {
+      const c = createCanvas(500, 400);
+      c.parent(document.body); // force attach
+      angleMode(DEGREES);
+      console.log("p5 loaded and canvas created");
+    }
+
+    function draw() {
+      background(0); // black background
+
+      floatOffset = sin(frameCount * 1.5) * 8;
+
+      // Ice cream scoop
+      noStroke();
+      fill(255, 180, 190);
+      ellipse(250, 170 + floatOffset, 70, 60);
+
+      // Drips
+      fill(255, 160, 180);
+      ellipse(225, 195 + floatOffset, 12, 20);
+      ellipse(250, 200 + floatOffset, 14, 22);
+      ellipse(275, 195 + floatOffset, 10, 18);
+
+      // Cone
+      push();
+      translate(250, 220 + floatOffset);
+      rotate(-35);
+
+      fill(210, 170, 110);
+      stroke(150, 110, 70);
+      strokeWeight(2);
+      triangle(-20, 0, 20, 0, 0, 80);
+
+      stroke(170, 130, 90);
+      for (let y = 10; y < 70; y += 10) {
+        line(-10, y, 10, y + 5);
+      }
+
+      pop();
+    }
+  </script>
+</body>
+</html>
